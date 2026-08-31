@@ -1,0 +1,1086 @@
+/* ==========================================
+   TASKFLOW TO-DO LIST
+   Modern Responsive CSS
+========================================== */
+
+
+/* ==========================================
+   CSS VARIABLES
+========================================== */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #eff6ff;
+
+    --text: #172033;
+    --text-light: #475569;
+
+    --border: #dbe2ea;
+
+    --success: #15803d;
+    --danger: #dc2626;
+
+    --shadow:
+        0 10px 30px rgba(15, 23, 42, 0.08);
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 20px;
+
+    --transition: 0.25s ease;
+}
+
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+[data-theme="dark"] {
+
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #172554;
+
+    --text: #f8fafc;
+    --text-light: #cbd5e1;
+
+    --border: #334155;
+
+    --success: #4ade80;
+    --danger: #f87171;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    line-height: 1.6;
+
+    color: var(--text);
+
+    background:
+        var(--background);
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.skip-link {
+
+    position: absolute;
+
+    left: -9999px;
+
+    top: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    padding: 10px 15px;
+
+    border-radius: var(--radius-small);
+
+    z-index: 999;
+}
+
+
+.skip-link:focus {
+
+    left: 10px;
+}
+
+
+.visually-hidden {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+button:focus-visible,
+input:focus-visible {
+
+    outline:
+        3px solid #f59e0b;
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+
+    width: min(92%, 1000px);
+
+    margin-inline: auto;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.site-header {
+
+    background:
+        var(--surface);
+
+    border-bottom:
+        1px solid var(--border);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.header-content {
+
+    min-height: 75px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.brand {
+
+    color: var(--primary);
+
+    font-size: 1.5rem;
+
+    font-weight: 800;
+}
+
+
+.tagline {
+
+    color: var(--text-light);
+
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================
+   THEME BUTTON
+========================================== */
+
+.theme-toggle {
+
+    width: 44px;
+
+    height: 44px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 50%;
+
+    background:
+        var(--surface-alt);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    display: grid;
+
+    place-items: center;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition);
+}
+
+
+.theme-toggle:hover {
+
+    transform: rotate(15deg);
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+.todo-section {
+
+    min-height:
+        calc(100vh - 135px);
+
+    padding-block: 50px;
+}
+
+
+/* ==========================================
+   PAGE INTRO
+========================================== */
+
+.page-intro {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.eyebrow {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+    font-size: 0.85rem;
+
+    margin-bottom: 8px;
+}
+
+
+.page-intro h1 {
+
+    font-size:
+        clamp(2rem, 6vw, 3.5rem);
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+}
+
+
+.page-intro p:last-child {
+
+    color: var(--text-light);
+}
+
+
+/* ==========================================
+   TODO APP
+========================================== */
+
+.todo-app {
+
+    background:
+        var(--surface);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-large);
+
+    padding:
+        clamp(20px, 5vw, 40px);
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+/* ==========================================
+   ADD TASK FORM
+========================================== */
+
+.task-form {
+
+    display: grid;
+
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+
+.input-wrapper {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.input-wrapper label {
+
+    font-weight: 700;
+
+    color: var(--text);
+}
+
+
+.input-wrapper input {
+
+    width: 100%;
+
+    padding:
+        14px 16px;
+
+    border:
+        2px solid var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--background);
+
+    color:
+        var(--text);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.input-wrapper input::placeholder {
+
+    color:
+        var(--text-light);
+}
+
+
+.input-wrapper input:focus {
+
+    border-color:
+        var(--primary);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.15);
+
+    outline: none;
+}
+
+
+/* ==========================================
+   ADD BUTTON
+========================================== */
+
+.add-button {
+
+    border: 0;
+
+    border-radius:
+        var(--radius-small);
+
+    padding:
+        13px 22px;
+
+    background:
+        var(--primary);
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        transform var(--transition);
+}
+
+
+.add-button:hover {
+
+    background:
+        var(--primary-dark);
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* ==========================================
+   TASK SUMMARY
+========================================== */
+
+.task-summary {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-bottom: 30px;
+}
+
+
+.summary-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 3px;
+
+    padding: 15px 8px;
+
+    background:
+        var(--surface-alt);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-medium);
+
+    text-align: center;
+}
+
+
+.summary-card span:first-child {
+
+    color:
+        var(--primary);
+
+    font-size:
+        1.5rem;
+
+    font-weight: 800;
+}
+
+
+.summary-card span:last-child {
+
+    color:
+        var(--text-light);
+
+    font-size:
+        0.85rem;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FILTER NAV
+========================================== */
+
+.filter-nav {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+
+.filter-button {
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        999px;
+
+    padding:
+        9px 18px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text-light);
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+
+.filter-button:hover,
+.filter-button.active {
+
+    background:
+        var(--primary);
+
+    border-color:
+        var(--primary);
+
+    color:
+        white;
+}
+
+
+/* ==========================================
+   TASK LIST
+========================================== */
+
+.task-list {
+
+    list-style: none;
+
+    display: grid;
+
+    gap: 12px;
+}
+
+
+/* ==========================================
+   TASK ITEM
+========================================== */
+
+.task-item {
+
+    display: grid;
+
+    grid-template-columns:
+        auto 1fr;
+
+    gap: 12px;
+
+    align-items: center;
+
+    padding:
+        15px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-medium);
+
+    background:
+        var(--background);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.task-item:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+/* ==========================================
+   CHECKBOX
+========================================== */
+
+.task-checkbox {
+
+    width: 20px;
+
+    height: 20px;
+
+    accent-color:
+        var(--primary);
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   TASK TEXT
+========================================== */
+
+.task-content {
+
+    min-width: 0;
+}
+
+
+.task-text {
+
+    word-break: break-word;
+
+    color:
+        var(--text);
+
+    font-weight: 600;
+}
+
+
+.task-item.completed .task-text {
+
+    text-decoration:
+        line-through;
+
+    color:
+        var(--text-light);
+}
+
+
+/* ==========================================
+   TASK DATE
+========================================== */
+
+.task-date {
+
+    display: block;
+
+    color:
+        var(--text-light);
+
+    font-size:
+        0.75rem;
+
+    margin-top: 3px;
+}
+
+
+/* ==========================================
+   TASK CONTROLS
+========================================== */
+
+.task-controls {
+
+    grid-column:
+        2;
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.task-control {
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-small);
+
+    padding:
+        7px 12px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text);
+
+    cursor: pointer;
+
+    font-size:
+        0.85rem;
+
+    font-weight: 700;
+}
+
+
+.task-control:hover {
+
+    background:
+        var(--surface-alt);
+}
+
+
+.edit-button {
+
+    color:
+        var(--primary);
+}
+
+
+.delete-button {
+
+    color:
+        var(--danger);
+}
+
+
+/* ==========================================
+   EDIT INPUT
+========================================== */
+
+.edit-input {
+
+    width: 100%;
+
+    padding:
+        8px 10px;
+
+    border:
+        2px solid var(--primary);
+
+    border-radius:
+        var(--radius-small);
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text);
+
+    outline: none;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+
+    text-align: center;
+
+    padding:
+        40px 20px;
+
+    color:
+        var(--text-light);
+}
+
+
+.empty-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    margin:
+        0 auto 15px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        var(--surface-alt);
+
+    color:
+        var(--primary);
+
+    font-size:
+        1.5rem;
+
+    font-weight: 800;
+}
+
+
+.empty-state h3 {
+
+    color:
+        var(--text);
+
+    margin-bottom: 5px;
+}
+
+
+/* ==========================================
+   ACTIONS
+========================================== */
+
+.task-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.clear-button {
+
+    border: 0;
+
+    background: transparent;
+
+    color:
+        var(--danger);
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+
+.clear-button:hover {
+
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.status-message {
+
+    min-height: 24px;
+
+    margin-top: 15px;
+
+    text-align: center;
+
+    color:
+        var(--success);
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.site-footer {
+
+    padding-block: 25px;
+
+    text-align: center;
+
+    background:
+        #172554;
+
+    color: white;
+}
+
+
+.site-footer p {
+
+    margin: 0;
+
+    font-size:
+        0.9rem;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 600px) {
+
+    .task-form {
+
+        grid-template-columns:
+            1fr auto;
+
+        align-items: end;
+    }
+
+
+    .add-button {
+
+        min-height: 50px;
+    }
+
+
+    .task-item {
+
+        grid-template-columns:
+            auto 1fr auto;
+    }
+
+
+    .task-controls {
+
+        grid-column:
+            3;
+
+        grid-row:
+            1;
+
+    }
+
+}
+
+
+/* ==========================================
+   DESKTOP
+========================================== */
+
+@media (min-width: 900px) {
+
+    .todo-section {
+
+        padding-block: 70px;
+    }
+
+
+    .todo-app {
+
+        padding:
+            45px;
+    }
+
+
+    .task-summary {
+
+        gap: 20px;
+    }
+
+
+    .summary-card {
+
+        padding:
+            20px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 450px) {
+
+    .header-content {
+
+        min-height: 70px;
+    }
+
+
+    .tagline {
+
+        display: none;
+    }
+
+
+    .task-summary {
+
+        gap: 6px;
+    }
+
+
+    .summary-card span:first-child {
+
+        font-size:
+            1.2rem;
+    }
+
+
+    .summary-card span:last-child {
+
+        font-size:
+            0.75rem;
+    }
+
+
+    .task-controls {
+
+        justify-content:
+            flex-start;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior:
+            auto;
+    }
+
+
+    * {
+
+        transition:
+            none !important;
+    }
+
+}
